@@ -1,0 +1,73 @@
+﻿@model ContractClaimSystem.Models.Claim
+
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Submit Claim</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Submit" enctype="multipart/form-data" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="LecturerName" class="form-label fw-semibold">Name</label>
+                        <input asp-for="LecturerName" class="form-control" placeholder="Enter your full name" />
+                        <span asp-validation-for="LecturerName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="LecturerEmail" class="form-label fw-semibold">Email</label>
+                        <input asp-for="LecturerEmail" class="form-control" placeholder="Enter your email address" />
+                        <span asp-validation-for="LecturerEmail" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="LecturerDepartment" class="form-label fw-semibold">Department</label>
+                        <input asp-for="LecturerDepartment" class="form-control" placeholder="e.g., Computer Science" />
+                        <span asp-validation-for="LecturerDepartment" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="HoursWorked" class="form-label fw-semibold">Hours Worked</label>
+                        <input asp-for="HoursWorked" class="form-control" placeholder="e.g., 20" />
+                        <span asp-validation-for="HoursWorked" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="HourlyRate" class="form-label fw-semibold">Hourly Rate (R)</label>
+                        <input asp-for="HourlyRate" class="form-control" placeholder="e.g., 250" />
+                        <span asp-validation-for="HourlyRate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Notes" class="form-label fw-semibold">Notes</label>
+                    <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Add any additional comments..."></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Upload Supporting Document</label>
+                    <input type="file" name="SupportingDocumentFile" class="form-control" />
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-send me-1"></i> Submit Claim
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

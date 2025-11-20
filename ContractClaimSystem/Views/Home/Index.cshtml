@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Welcome to the Contract Claim System</h1>
+        <p class="lead text-muted">Manage, submit, and approve claims efficiently and securely.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Submit a Claim</h5>
+                    <p class="card-text text-muted">Submit your lecturer claim with required details and attachments.</p>
+                    <a href="/Claims/Submit" class="btn btn-primary w-100">Go to Submit Page</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Track My Claims</h5>
+                    <p class="card-text text-muted">View the status of your submitted claims and recent updates.</p>
+                    <a href="/Claims/Track" class="btn btn-success w-100">Go to Track Page</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Verify & Approve Claims</h5>
+                    <p class="card-text text-muted">For coordinators and managers to verify, approve, or reject claims.</p>
+                    <a href="/Approval" class="btn btn-warning w-100 text-white">Go to Approval Page</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
